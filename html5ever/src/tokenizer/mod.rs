@@ -1896,12 +1896,7 @@ impl<Sink: TokenSink> Tokenizer<Sink> {
             is_x86_feature_detected!("sse2")
         }
 
-        #[cfg(target_arch = "aarch64")]
-        {
-            std::arch::is_aarch64_feature_detected!("neon")
-        }
-
-        #[cfg(not(any(target_arch = "x86", target_arch = "x86_64", target_arch = "aarch64")))]
+        #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
         false
     }
 
